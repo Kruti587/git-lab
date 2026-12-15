@@ -1,31 +1,23 @@
-# Git Lab: Full Procedure (fresh system, start to finish)
+# Git Commands Practice
 
-Order to remember: **C**ommit, **P**ush, **C**lone, **F**etch, **P**ull, **C**heckout, **R**eset, **D**elete
-(Mnemonic: Come Play Catch For Pete's Cat, Really Daring)
+Commands: Commit, Push, Clone, Fetch, Pull, Checkout, Reset, Delete
 
-Use Terminal on Mac (Git Bash on Windows). GitHub username used below: `Kruti587`
+GitHub user: Kruti587. Replace REPO everywhere below with your new repo name.
 
----
-
-## Step 0: One-time setup
+## Setup (once per system)
 
 ```
-git --version
 git config --global user.name "Kruti"
 git config --global user.email "kranbadsh@gmail.com"
 git config --global init.defaultBranch main
-git config --list
 ```
 
-Create an EMPTY repo named `git-lab` on GitHub (no README, no .gitignore, no license).
-If the terminal asks for a password on push, use a Personal Access Token instead.
+Create an EMPTY repo named REPO on GitHub first (no README, no .gitignore, no license).
 
----
-
-## Step 1: Commit
+## 1. Commit
 
 ```
-mkdir ~/git-lab && cd ~/git-lab
+mkdir ~/REPO && cd ~/REPO
 git init
 git branch -M main
 echo "Version control experiment" >> README.md
@@ -33,34 +25,34 @@ git add .
 git commit -m "initial commit"
 ```
 
-## Step 2: Push
+## 2. Push
 
 ```
-git remote add origin https://github.com/Kruti587/git-lab.git
+git remote add origin https://github.com/Kruti587/REPO.git
 git push -u origin main
 ```
 
-## Step 3: Clone (teammate copy makes a change)
+## 3. Clone
 
 ```
 cd ~
-git clone https://github.com/Kruti587/git-lab.git teammate
+git clone https://github.com/Kruti587/REPO.git teammate
 cd teammate
 echo "Contributor: Teammate" >> README.md
 git commit -am "Add contributor line"
 git push
 ```
 
-## Step 4: Fetch and Pull
+## 4. Fetch and Pull
 
 ```
-cd ~/git-lab
+cd ~/REPO
 git fetch origin
 git log main..origin/main --oneline
 git pull origin main
 ```
 
-## Step 5: Checkout (branch, then merge)
+## 5. Checkout
 
 ```
 git checkout -b feature-login
@@ -72,7 +64,7 @@ git checkout main
 git merge feature-login
 ```
 
-## Step 6: Reset
+## 6. Reset
 
 ```
 echo "temp change" >> README.md
@@ -83,10 +75,10 @@ git reset --hard HEAD
 git status
 ```
 
-- Soft reset: undoes the commit but keeps the change staged.
+- Soft reset: undoes the commit, keeps the change staged.
 - Hard reset: discards the change completely.
 
-## Step 7: Delete
+## 7. Delete
 
 ```
 git branch -d feature-login
@@ -97,23 +89,9 @@ git push
 git log --oneline
 ```
 
----
-
-## Screenshots to take
-
-1. Steps 1 and 2: commit and push output
-2. Step 3: clone and the teammate's push
-3. Step 4: fetch, the log showing the new commit, and the pull
-4. Step 5: checkout, push of the branch, and the merge
-5. Step 6: soft reset status and hard reset status
-6. Step 7: branch delete, remote delete, and git rm
-7. Final git log --oneline
-8. GitHub repo page showing the commits
-
 ## Troubleshooting
 
 - Push asks for a password: use a Personal Access Token.
-- "remote origin already exists": git remote set-url origin https://github.com/Kruti587/git-lab.git
-- Push rejected: run git pull origin main first, then push again.
-- "divergent branches": git config --global pull.rebase false, then pull again.
-- "not a git repository": you are in the wrong folder, run cd ~/git-lab
+- "remote origin already exists": git remote set-url origin https://github.com/Kruti587/REPO.git
+- Push rejected: run git pull origin main, then push again.
+- "not a git repository": you are in the wrong folder, cd into your repo.
